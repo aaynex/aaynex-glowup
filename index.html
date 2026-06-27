@@ -1,0 +1,2400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAYNEX Glow-Up Studio — Nepal's #1 Beauty & Glow Platform</title>
+  <meta name="description" content="AAYNEX Glow-Up Studio — now NPR 49 (was NPR 199). Skincare, haircare, fitness & wellness AI tools for Nepal's next generation." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231A1812'/%3E%3Cpath d='M12 5L18.5 18H15.5L12 11L8.5 18H5.5L12 5Z' fill='%23D4B896'/%3E%3Ccircle cx='12' cy='15' r='1.1' fill='%23D4B896'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:          #FAFAF9;
+      --bg-card:     #FFFFFF;
+      --bg-warm:     #F5F0EA;
+      --surface:     #F0EBE3;
+      --border:      #E8E2D9;
+      --border-mid:  #D4C9BB;
+      --text:        #1A1812;
+      --text-2:      #4A4540;
+      --text-3:      #7C736A;
+      --gold:        #B5936A;
+      --gold-light:  #D4B896;
+      --gold-deep:   #8A6A45;
+      --glow:        rgba(181,147,106,0.18);
+      --radius-sm:   8px;
+      --radius-md:   14px;
+      --radius-lg:   22px;
+      --radius-xl:   32px;
+      --shadow-sm:   0 1px 3px rgba(26,24,18,0.06), 0 1px 2px rgba(26,24,18,0.04);
+      --shadow-md:   0 4px 16px rgba(26,24,18,0.08), 0 2px 6px rgba(26,24,18,0.04);
+      --shadow-lg:   0 16px 48px rgba(26,24,18,0.10), 0 4px 16px rgba(26,24,18,0.06);
+      --shadow-gold: 0 0 0 1px rgba(181,147,106,0.2), 0 8px 32px rgba(181,147,106,0.14);
+      --font-body:   'Inter', -apple-system, sans-serif;
+      --font-display:'Playfair Display', Georgia, serif;
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* ── Product / Dashboard layer (Apple × Stripe grade) ── */
+      --panel:        #FFFFFF;
+      --panel-2:      #FCFBF9;
+      --panel-border: rgba(26,24,18,0.07);
+      --panel-border-soft: rgba(26,24,18,0.045);
+      --ink:          #15130F;
+      --ink-2:        #57514A;
+      --ink-3:        #948C81;
+      --success:      #1E8E5A;
+      --success-bg:   #EAF6EF;
+      --shadow-xs:    0 1px 1px rgba(20,18,12,0.04), 0 1px 2px rgba(20,18,12,0.03);
+      --shadow-card:  0 1px 1px rgba(20,18,12,0.03), 0 4px 10px rgba(20,18,12,0.04), 0 16px 32px -8px rgba(20,18,12,0.07);
+      --shadow-card-hover: 0 1px 1px rgba(20,18,12,0.03), 0 8px 20px rgba(20,18,12,0.06), 0 28px 56px -12px rgba(20,18,12,0.12);
+      --shadow-float: 0 2px 8px rgba(20,18,12,0.06), 0 24px 64px -16px rgba(20,18,12,0.16);
+      --ring-inset:   inset 0 0 0 1px rgba(26,24,18,0.06);
+      --gold-grad:    linear-gradient(135deg, #E2C7A0 0%, #B5936A 52%, #8A6A45 100%);
+      --gold-grad-soft: linear-gradient(135deg, rgba(212,184,150,0.16), rgba(181,147,106,0.08));
+      --ease-spring:  cubic-bezier(0.22, 1, 0.36, 1);
+      --font-ui:      -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Typography Scale ─────────────────────────── */
+    .t-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .t-hero {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      font-weight: 600; line-height: 1.08; letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .t-section {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 600; line-height: 1.15; letter-spacing: -0.015em;
+    }
+    .t-card-title {
+      font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35;
+    }
+    .t-body { font-size: 1rem; line-height: 1.7; color: var(--text-2); }
+    .t-small { font-size: 0.875rem; color: var(--text-3); line-height: 1.6; }
+    .t-mono {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.8rem; letter-spacing: 0.04em;
+    }
+
+    /* ── Layout ───────────────────────────────────── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .container--narrow { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── NAV ──────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+      background: rgba(250,250,249,0.72);
+      backdrop-filter: blur(20px) saturate(1.6);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      border-bottom: 1px solid rgba(26,24,18,0.06);
+      transition: box-shadow 0.3s var(--ease-out), background 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+    }
+    .nav.scrolled {
+      background: rgba(250,250,249,0.92);
+      box-shadow: 0 1px 0 rgba(26,24,18,0.06), 0 8px 24px -8px rgba(26,24,18,0.08);
+      border-bottom-color: transparent;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 9px;
+      text-decoration: none;
+    }
+    .nav-logo-name {
+      font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; color: var(--text);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 4px;
+      list-style: none;
+    }
+    .nav-links a {
+      display: block; padding: 6px 12px; border-radius: 7px;
+      font-size: 0.875rem; font-weight: 500; color: var(--text-2);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover { background: var(--surface); color: var(--text); }
+    .nav-cta {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .btn-nav {
+      background: var(--ink); color: #fff;
+      border: none; border-radius: var(--radius-sm);
+      padding: 8px 18px; font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 2px rgba(20,18,12,0.18);
+      transition: background 0.15s, transform 0.12s var(--ease-spring), box-shadow 0.15s;
+    }
+    .btn-nav:hover { background: #2D2A24; transform: translateY(-1px); }
+    .btn-nav:active { transform: translateY(0); }
+    .nav-hamburger { display: none; }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 120px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(181,147,106,0.12) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 80% 80%, rgba(181,147,106,0.06) 0%, transparent 60%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--bg-card); border: 1px solid var(--border-mid);
+      border-radius: 40px; padding: 6px 14px 6px 8px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.6s var(--ease-out) both;
+    }
+    .hero-pill-dot {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+    }
+    .hero-pill span { font-size: 0.8rem; font-weight: 500; color: var(--text-2); }
+    .hero-pill strong { font-weight: 700; color: var(--text); }
+
+    .hero h1 {
+      animation: fadeSlideUp 0.6s var(--ease-out) 0.1s both;
+      margin-bottom: 24px;
+    }
+    .hero-italic { font-style: italic; color: var(--gold-deep); }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-2);
+      max-width: 520px; margin: 0 auto 40px;
+      animation: fadeSlideUp 0.6s var(--ease-out) 0.2s both;
+    }
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+      animation: fadeSlideUp 0.6s var(--ease-out) 0.3s both;
+    }
+    .btn-primary {
+      background: var(--ink); color: #fff;
+      border: none; border-radius: 10px;
+      padding: 14px 28px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: background 0.15s, transform 0.15s var(--ease-spring), box-shadow 0.2s;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 1px 2px rgba(20,18,12,0.12), 0 8px 20px -6px rgba(20,18,12,0.3);
+    }
+    .btn-primary:hover {
+      background: #2D2A24; transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 2px 4px rgba(20,18,12,0.14), 0 14px 30px -6px rgba(20,18,12,0.34);
+    }
+    .btn-gold {
+      background: var(--gold-grad);
+      color: #fff;
+      border: none; border-radius: 10px;
+      padding: 14px 28px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.15s var(--ease-spring), box-shadow 0.2s;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 1px 2px rgba(138,106,69,0.3), 0 10px 24px -6px rgba(181,147,106,0.5);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 4px rgba(138,106,69,0.32), 0 16px 32px -6px rgba(181,147,106,0.58);
+    }
+    .btn-ghost {
+      background: var(--bg-card); color: var(--text-2);
+      border: 1px solid var(--border-mid); border-radius: 10px;
+      padding: 14px 22px; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color 0.15s, color 0.15s, transform 0.15s var(--ease-spring), box-shadow 0.15s;
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--text); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .hero-trust {
+      margin-top: 64px;
+      display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap;
+      animation: fadeSlideUp 0.6s var(--ease-out) 0.4s both;
+    }
+    .hero-trust-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.825rem; color: var(--text-3); font-weight: 500;
+    }
+    .hero-trust-item svg { color: var(--gold); flex-shrink: 0; }
+    .hero-divider { width: 1px; height: 20px; background: var(--border-mid); }
+
+    /* ── GLOW RING (signature element) ───────────── */
+    .glow-ring-section {
+      padding: 80px 24px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .glow-ring-wrap {
+      position: relative; width: 260px; height: 260px;
+      animation: fadeSlideUp 0.7s var(--ease-out) 0.5s both;
+    }
+    .glow-ring-svg { width: 260px; height: 260px; transform: rotate(-90deg); }
+    .glow-ring-track { fill: none; stroke: var(--surface); stroke-width: 12; }
+    .glow-ring-fill {
+      fill: none; stroke: url(#goldGrad); stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 703; stroke-dashoffset: 703;
+      animation: ringFill 2.2s var(--ease-out) 0.8s forwards;
+    }
+    .glow-ring-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .glow-ring-score {
+      font-family: var(--font-display);
+      font-size: 3.2rem; font-weight: 700; color: var(--text); line-height: 1;
+    }
+    .glow-ring-label { font-size: 0.75rem; color: var(--text-3); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+    .glow-ring-sub { font-size: 0.8rem; color: var(--gold); font-weight: 600; margin-top: 8px; }
+
+    /* ── DEMO VIDEO ────────────────────────────────── */
+    .demo-section {
+      padding: 80px 24px 88px;
+    }
+    .demo-video-wrap {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--text);
+      box-shadow: var(--shadow-float);
+      border: 1px solid var(--panel-border-soft);
+    }
+    .demo-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: block;
+      object-fit: cover;
+      background: var(--text);
+    }
+    .demo-video-badge {
+      position: absolute;
+      top: 16px; left: 16px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(250,250,249,0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 6px 13px;
+      font-size: 0.75rem; font-weight: 600; color: var(--gold-deep);
+      box-shadow: var(--shadow-sm);
+      pointer-events: none;
+    }
+    .demo-video-badge svg { color: var(--gold); flex-shrink: 0; }
+    .demo-cta {
+      display: flex; justify-content: center;
+      margin-top: 36px;
+    }
+    @media (max-width: 640px) {
+      .demo-section { padding: 56px 20px 64px; }
+      .demo-video-wrap { border-radius: var(--radius-lg); }
+      .demo-video-badge { top: 12px; left: 12px; padding: 5px 11px; font-size: 0.7rem; }
+    }
+
+    /* ── PRICE BANNER ─────────────────────────────── */
+    .price-section {
+      padding: 0 24px 80px;
+      display: flex; justify-content: center;
+    }
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--panel-border-soft);
+      border-radius: var(--radius-xl);
+      padding: 56px 64px;
+      max-width: 540px; width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-float);
+      position: relative; overflow: hidden;
+    }
+    .price-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--gold-grad);
+    }
+    .price-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #FEF6EC; border: 1px solid #F0D8B4;
+      border-radius: 40px; padding: 5px 14px;
+      font-size: 0.78rem; font-weight: 600; color: #9B6B2F;
+      margin-bottom: 28px;
+    }
+    .price-amount {
+      display: flex; align-items: baseline; justify-content: center; gap: 10px; margin-bottom: 8px;
+    }
+    .price-curr { font-size: 1.3rem; font-weight: 600; color: var(--text-3); }
+    .price-num {
+      font-family: var(--font-display);
+      font-size: 4.5rem; font-weight: 700; color: var(--text); line-height: 1;
+    }
+    .price-was { font-size: 1rem; color: var(--text-3); text-decoration: line-through; }
+    .price-desc { color: var(--text-2); font-size: 0.95rem; margin-bottom: 32px; }
+    .price-features { list-style: none; text-align: left; margin-bottom: 36px; display: flex; flex-direction: column; gap: 12px; }
+    .price-features li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.925rem; color: var(--text-2);
+    }
+    .check-icon {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 11px; color: #fff;
+    }
+    .price-guarantee {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 0.78rem; color: var(--text-3); margin-top: 16px;
+    }
+
+    /* ── FEATURES GRID ────────────────────────────── */
+    .features-section { padding: 80px 24px; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header .t-eyebrow { margin-bottom: 12px; }
+    .section-header .t-section { margin-bottom: 16px; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--panel-border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring), border-color 0.2s;
+      cursor: default;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--panel-border);
+    }
+    .feature-card.featured {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      box-shadow: 0 1px 1px rgba(20,18,12,0.1), 0 16px 40px -12px rgba(20,18,12,0.45);
+    }
+    .feature-card.featured .t-card-title { color: #fff; }
+    .feature-card.featured .t-small { color: rgba(255,255,255,0.6); }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--surface); display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 20px;
+    }
+    .feature-card.featured .feature-icon { background: rgba(255,255,255,0.12); }
+    .feature-card .t-card-title { margin-bottom: 8px; }
+
+    /* ── AI TOOLS SECTION ─────────────────────────── */
+    .ai-section { padding: 80px 24px; background: var(--bg-warm); }
+    .ai-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .ai-card {
+      background: var(--bg-card); border: 1px solid var(--panel-border-soft);
+      border-radius: var(--radius-lg); padding: 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring);
+    }
+    .ai-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
+    .ai-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .ai-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #FEF6EC, #FDE8C6);
+      border: 1px solid #F0D0A0; border-radius: 20px;
+      padding: 3px 10px; font-size: 0.7rem; font-weight: 700;
+      color: #9B6B2F; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .ai-chip::before { content: '✦'; font-size: 8px; }
+    .ai-card .t-body { font-size: 0.9rem; }
+
+    /* ── STATS ROW ────────────────────────────────── */
+    .stats-section { padding: 80px 24px; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .stat-cell {
+      background: var(--bg-card); padding: 40px 24px; text-align: center;
+      transition: background 0.15s;
+    }
+    .stat-cell:hover { background: var(--bg-warm); }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.6rem; font-weight: 700; color: var(--text); line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-num span { color: var(--gold); }
+
+    /* ── TESTIMONIALS ─────────────────────────────── */
+    .testimonials-section { padding: 80px 24px; background: var(--bg-warm); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .testimonial-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px;
+    }
+    .testimonial-stars { color: var(--gold); font-size: 13px; margin-bottom: 14px; letter-spacing: 2px; }
+    .testimonial-body { font-size: 0.925rem; color: var(--text-2); line-height: 1.65; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .testimonial-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: #fff;
+    }
+    .testimonial-name { font-size: 0.875rem; font-weight: 600; color: var(--text); }
+    .testimonial-loc { font-size: 0.78rem; color: var(--text-3); }
+
+    /* ── FAQ ──────────────────────────────────────── */
+    .faq-section { padding: 80px 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; padding: 22px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: none; border: none; cursor: pointer;
+      font-size: 0.975rem; font-weight: 600; color: var(--text); text-align: left;
+      transition: color 0.15s;
+    }
+    .faq-q:hover { color: var(--gold-deep); }
+    .faq-icon {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1.5px solid var(--border-mid);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 14px; color: var(--text-3);
+      transition: transform 0.2s var(--ease-out), border-color 0.2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); border-color: var(--gold); color: var(--gold); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s var(--ease-out), padding 0.2s;
+      font-size: 0.925rem; color: var(--text-2); line-height: 1.7;
+    }
+    .faq-a-inner { padding-bottom: 22px; }
+    .faq-item.open .faq-a { max-height: 300px; }
+
+    /* ── GLOW-UP STUDIO AI (gamification) ─────────── */
+    .studio-section {
+      padding: 80px 24px;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 0%, rgba(181,147,106,0.07) 0%, transparent 60%),
+        var(--bg-warm);
+    }
+    .studio-shell {
+      background: var(--panel); border: 1px solid var(--panel-border-soft);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow-float);
+      overflow: hidden; position: relative;
+    }
+    .studio-shell::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--gold-grad);
+    }
+    .studio-top {
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      border-bottom: 1px solid var(--panel-border-soft);
+    }
+    .studio-id {
+      padding: 40px 40px 40px 44px;
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid var(--panel-border-soft);
+      position: relative;
+    }
+    .studio-id-row { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+    .studio-ring-mini { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+    .studio-ring-mini svg { width: 84px; height: 84px; transform: rotate(-90deg); filter: drop-shadow(0 2px 8px rgba(181,147,106,0.35)); }
+    .studio-ring-mini .ring-track { fill: none; stroke: var(--surface); stroke-width: 8; }
+    .studio-ring-mini .ring-fill {
+      fill: none; stroke: url(#goldGrad); stroke-width: 8; stroke-linecap: round;
+      stroke-dasharray: 226; stroke-dashoffset: 226;
+      transition: stroke-dashoffset 1s var(--ease-spring);
+    }
+    .studio-ring-mini-num {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .studio-id-name { font-size: 0.7rem; color: var(--ink-3); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+    .studio-id-level { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--ink); line-height: 1.15; letter-spacing: -0.01em; }
+    .studio-id-level span { color: var(--gold-deep); }
+    .studio-xp-bar-wrap { margin-top: 4px; }
+    .studio-xp-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-3); margin-bottom: 6px; font-feature-settings: "tnum"; }
+    .studio-xp-label strong { color: var(--ink-2); font-weight: 700; }
+    .studio-xp-track { height: 8px; border-radius: 5px; background: var(--surface); overflow: hidden; box-shadow: var(--ring-inset); }
+    .studio-xp-fill {
+      height: 100%; border-radius: 5px;
+      background: var(--gold-grad);
+      width: 0%; transition: width 1s var(--ease-spring);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .studio-streak {
+      padding: 40px 44px 40px 40px;
+      display: flex; flex-direction: column; justify-content: center; gap: 18px;
+    }
+    .studio-streak-top { display: flex; align-items: center; gap: 16px; }
+    .studio-streak-flame {
+      width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0;
+      background: var(--gold-grad-soft);
+      border: 1px solid rgba(181,147,106,0.25);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+    }
+    .studio-streak-num { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--ink); line-height: 1.1; letter-spacing: -0.01em; }
+    .studio-streak-num span { font-size: 0.95rem; font-weight: 500; color: var(--ink-3); }
+    .studio-streak-sub { font-size: 0.8rem; color: var(--ink-3); }
+    .studio-tip {
+      background: var(--panel-2); border: 1px solid var(--panel-border-soft); border-radius: var(--radius-md);
+      padding: 14px 16px; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .studio-tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .studio-tip-text { font-size: 0.85rem; color: var(--ink-2); line-height: 1.55; }
+    .studio-tip-text strong { color: var(--ink); }
+
+    .studio-missions { padding: 36px 44px 44px; }
+    .studio-missions-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 8px;
+    }
+    .studio-missions-title { font-size: 1.05rem; font-weight: 700; color: var(--ink); letter-spacing: -0.005em; }
+    .studio-missions-count { font-size: 0.8rem; color: var(--ink-3); font-feature-settings: "tnum"; }
+    .studio-missions-count strong { color: var(--gold-deep); }
+    .studio-mission-list { display: flex; flex-direction: column; gap: 8px; }
+    .studio-mission {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 18px; border-radius: var(--radius-md);
+      border: 1px solid var(--panel-border-soft); background: var(--panel);
+      cursor: pointer; user-select: none;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s, background 0.15s, transform 0.15s var(--ease-spring), box-shadow 0.15s;
+    }
+    .studio-mission:hover { border-color: var(--panel-border); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .studio-mission.done {
+      background: var(--panel-2); border-color: var(--panel-border-soft); box-shadow: none;
+    }
+    .studio-mission-check {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid var(--border-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: transparent;
+      transition: background 0.18s var(--ease-spring), border-color 0.15s, color 0.15s, transform 0.18s var(--ease-spring);
+    }
+    .studio-mission.done .studio-mission-check {
+      background: var(--gold-grad);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 2px 8px rgba(181,147,106,0.4);
+    }
+    .studio-mission-body { flex: 1; min-width: 0; }
+    .studio-mission-name { font-size: 0.9rem; font-weight: 600; color: var(--ink); transition: color 0.15s; }
+    .studio-mission.done .studio-mission-name { color: var(--ink-3); text-decoration: line-through; }
+    .studio-mission-desc { font-size: 0.78rem; color: var(--ink-3); margin-top: 2px; }
+    .studio-mission-xp {
+      flex-shrink: 0; font-size: 0.75rem; font-weight: 700; color: var(--gold-deep);
+      background: #FEF6EC; border: 1px solid #F0D8B4; border-radius: 20px;
+      padding: 4px 10px; white-space: nowrap; font-feature-settings: "tnum";
+    }
+    .studio-mission.done .studio-mission-xp { opacity: 0.45; }
+    .studio-missions-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--panel-border-soft);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .studio-reset-note { font-size: 0.75rem; color: var(--ink-3); }
+    .studio-toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px) scale(0.96);
+      background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 14px;
+      font-size: 0.85rem; font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 2px rgba(20,18,12,0.2), 0 16px 40px -8px rgba(20,18,12,0.4);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease-spring), transform 0.3s var(--ease-spring);
+      z-index: 200; display: flex; align-items: center; gap: 8px;
+    }
+    .studio-toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    .studio-toast-icon { color: var(--gold-light); }
+
+    @media (max-width: 768px) {
+      .studio-top { grid-template-columns: 1fr; }
+      .studio-id { border-right: none; border-bottom: 1px solid var(--border); padding: 32px 28px; }
+      .studio-streak { padding: 32px 28px; }
+      .studio-missions { padding: 28px 24px 36px; }
+      .dash-kpi-row { padding: 22px 24px; }
+    }
+
+    /* ── PREMIUM BADGE (top of hero) ──────────────── */
+    .premium-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #2A2520, #1A1812);
+      border: 1px solid rgba(212,184,150,0.35);
+      border-radius: 30px; padding: 5px 13px 5px 10px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--gold-light);
+    }
+    .premium-badge svg { flex-shrink: 0; }
+
+    /* ── ONBOARDING ────────────────────────────────── */
+    .onboard-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(21,19,15,0.5);
+      backdrop-filter: blur(10px) saturate(1.2);
+      -webkit-backdrop-filter: blur(10px) saturate(1.2);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s var(--ease-out);
+    }
+    .onboard-overlay.show { opacity: 1; pointer-events: auto; }
+    .onboard-card {
+      background: var(--panel); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-float);
+      max-width: 460px; width: 100%;
+      padding: 44px 40px 36px;
+      position: relative; overflow: hidden;
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .onboard-overlay.show .onboard-card { transform: translateY(0) scale(1); }
+    .onboard-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--gold-grad);
+    }
+    .onboard-steps-dots { display: flex; gap: 6px; margin-bottom: 24px; }
+    .onboard-dot { height: 3px; flex: 1; border-radius: 3px; background: var(--border); transition: background 0.25s; }
+    .onboard-dot.active { background: var(--gold); }
+    .onboard-eyebrow { margin-bottom: 10px; }
+    .onboard-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--text); margin-bottom: 8px; letter-spacing: -0.01em; }
+    .onboard-sub { font-size: 0.9rem; color: var(--text-3); margin-bottom: 26px; line-height: 1.55; }
+    .onboard-input {
+      width: 100%; border: 1px solid var(--border-mid); border-radius: var(--radius-md);
+      padding: 13px 16px; font-size: 0.95rem; font-family: var(--font-body); color: var(--text);
+      background: var(--bg); margin-bottom: 8px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .onboard-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(181,147,106,0.14); }
+    .onboard-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+    .onboard-option {
+      display: flex; align-items: center; gap: 12px;
+      border: 1px solid var(--border-mid); border-radius: var(--radius-md);
+      padding: 14px 16px; cursor: pointer; text-align: left;
+      background: var(--bg); transition: border-color 0.15s, background 0.15s, transform 0.15s var(--ease-spring);
+      font-family: var(--font-body); font-size: 0.9rem; color: var(--text); width: 100%;
+    }
+    .onboard-option:hover { border-color: var(--border-mid); background: var(--surface); transform: translateY(-1px); }
+    .onboard-option.selected { border-color: var(--gold); background: #FEF6EC; box-shadow: 0 0 0 3px rgba(181,147,106,0.1); }
+    .onboard-option-icon { font-size: 18px; flex-shrink: 0; }
+    .onboard-option-label { font-weight: 600; }
+    .onboard-option-desc { font-size: 0.78rem; color: var(--text-3); margin-top: 1px; }
+    .onboard-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; gap: 12px; }
+    .onboard-skip {
+      background: none; border: none; color: var(--text-3); font-size: 0.825rem;
+      cursor: pointer; font-family: var(--font-body); padding: 8px 4px;
+      transition: color 0.15s;
+    }
+    .onboard-skip:hover { color: var(--text-2); }
+    .onboard-next {
+      background: var(--ink); color: #fff; border: none; border-radius: 10px;
+      padding: 12px 26px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      font-family: var(--font-body); transition: background 0.15s, transform 0.15s var(--ease-spring);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 14px rgba(20,18,12,0.18);
+    }
+    .onboard-next:hover { background: #2D2A24; transform: translateY(-1px); }
+    .onboard-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* ── DASHBOARD CHROME ─────────────────────────── */
+    .dash-kpi-row {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: center;
+      padding: 26px 44px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--panel-border-soft);
+    }
+    .dash-kpi { padding: 2px 0; }
+    .dash-kpi-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+    .dash-kpi-value {
+      font-family: var(--font-display); font-weight: 700; font-size: 1.85rem; color: var(--ink);
+      letter-spacing: -0.02em; line-height: 1; font-feature-settings: "tnum"; display: flex; align-items: baseline; gap: 4px;
+    }
+    .dash-kpi-unit { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--ink-3); }
+    .dash-kpi-foot { font-size: 0.72rem; font-weight: 600; color: var(--ink-3); margin-top: 7px; }
+    .dash-kpi-foot--gold { color: var(--success); display: inline-flex; align-items: center; gap: 5px; }
+    .dash-kpi-foot--gold::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px var(--success-bg); animation: kpiPulse 2s ease-in-out infinite; }
+    .dash-kpi-divider { width: 1px; height: 38px; background: var(--panel-border); margin: 0 28px; }
+    @keyframes kpiPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    @media (max-width: 920px) {
+      .dash-kpi-row { grid-template-columns: 1fr 1fr; row-gap: 22px; padding: 24px 28px; }
+      .dash-kpi-divider { display: none; }
+    }
+
+    .dash-greeting-wrap { padding: 28px 44px 24px; border-bottom: 1px solid var(--panel-border-soft); }
+    .dash-greeting-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 0;
+    }
+    .dash-greeting-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    .dash-greeting-sub { font-size: 0.85rem; color: var(--ink-3); margin-top: 2px; }
+    .dash-tier-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #2A2520, #1A1812);
+      border-radius: 30px; padding: 7px 14px 7px 11px;
+      font-size: 0.75rem; font-weight: 600; color: var(--gold-light); letter-spacing: 0.02em;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 12px rgba(20,18,12,0.2);
+    }
+
+    /* ── PREMIUM BADGES (achievement medallions) ──── */
+    .badges-row { padding: 36px 44px; border-top: 1px solid var(--panel-border-soft); border-bottom: 1px solid var(--panel-border-soft); background: var(--panel-2); }
+    .badges-row-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 8px; }
+    .badges-row-title { font-size: 1.05rem; font-weight: 700; color: var(--ink); letter-spacing: -0.005em; }
+    .badges-row-count { font-size: 0.8rem; color: var(--ink-3); font-feature-settings: "tnum"; }
+    .badges-row-count strong { color: var(--gold-deep); }
+    .badge-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .badge-medal {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      cursor: default;
+    }
+    .badge-medal-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; position: relative;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-mid);
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring);
+    }
+    .badge-medal.unlocked .badge-medal-circle {
+      background: var(--gold-grad);
+      border-color: transparent;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 0 6px 18px -4px rgba(181,147,106,0.5);
+    }
+    .badge-medal.unlocked .badge-medal-circle::after {
+      content: ''; position: absolute; inset: 3px; border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,0.45);
+    }
+    .badge-medal:hover .badge-medal-circle { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+    .badge-medal.unlocked:hover .badge-medal-circle { box-shadow: inset 0 1px 1px rgba(255,255,255,0.5), 0 10px 22px -4px rgba(181,147,106,0.58); }
+    .badge-medal.locked .badge-medal-circle { filter: grayscale(0.4); opacity: 0.5; }
+    .badge-medal-name { font-size: 0.7rem; font-weight: 600; color: var(--ink-2); text-align: center; line-height: 1.25; }
+    .badge-medal.locked .badge-medal-name { color: var(--ink-3); }
+
+    /* ── MILESTONES ────────────────────────────────── */
+    .milestones-wrap { padding: 36px 44px; }
+    .milestones-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 8px; }
+    .milestones-title { font-size: 1.05rem; font-weight: 700; color: var(--ink); letter-spacing: -0.005em; }
+    .milestones-sub { font-size: 0.8rem; color: var(--ink-3); }
+    .milestone-list { display: flex; flex-direction: column; }
+    .milestone-row {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 14px 0; position: relative;
+    }
+    .milestone-row:not(:last-child)::before {
+      content: ''; position: absolute; left: 11px; top: 36px; bottom: -4px; width: 1px;
+      background: var(--panel-border);
+    }
+    .milestone-dot {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+      border: 1.5px solid var(--border-mid); background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center; font-size: 11px; color: transparent;
+      transition: background 0.2s var(--ease-spring), border-color 0.2s, color 0.2s, box-shadow 0.2s;
+      position: relative; z-index: 1;
+    }
+    .milestone-row.complete .milestone-dot {
+      background: var(--gold-grad);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 2px 8px rgba(181,147,106,0.35);
+    }
+    .milestone-row.current .milestone-dot { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(181,147,106,0.12); }
+    .milestone-body { flex: 1; padding-top: 1px; }
+    .milestone-name { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+    .milestone-row.complete .milestone-name { color: var(--ink-2); }
+    .milestone-desc { font-size: 0.78rem; color: var(--ink-3); margin-top: 2px; }
+    .milestone-progress-mini { margin-top: 8px; max-width: 220px; }
+    .milestone-progress-track { height: 5px; border-radius: 4px; background: var(--surface); overflow: hidden; box-shadow: var(--ring-inset); }
+    .milestone-progress-fill { height: 100%; border-radius: 4px; background: var(--gold-grad); transition: width 0.6s var(--ease-spring); }
+    .milestone-progress-label { font-size: 0.7rem; color: var(--ink-3); margin-top: 4px; font-feature-settings: "tnum"; }
+    .milestone-reward {
+      flex-shrink: 0; font-size: 0.72rem; font-weight: 700; color: var(--gold-deep);
+      background: #FEF6EC; border: 1px solid #F0D8B4; border-radius: 20px;
+      padding: 4px 10px; white-space: nowrap; align-self: flex-start; margin-top: 1px;
+    }
+    .milestone-row.complete .milestone-reward { opacity: 0.5; }
+
+    @media (max-width: 768px) {
+      .badge-grid { grid-template-columns: repeat(4, 1fr); }
+      .badges-row, .milestones-wrap { padding: 28px 24px; }
+      .milestone-reward { display: none; }
+      .dash-greeting-wrap { padding: 24px 24px 20px; }
+    }
+    @media (max-width: 480px) {
+      .badge-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .badge-medal-circle { width: 48px; height: 48px; font-size: 18px; }
+      .onboard-card { padding: 32px 24px 28px; }
+    }
+
+    /* ── LOGO MARK (shared) ────────────────────────── */
+    .logo-mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 30%;
+      background: linear-gradient(135deg, #2A2520 0%, #1A1812 100%);
+      position: relative; flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(26,24,18,0.25), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .logo-mark svg { display: block; }
+    .logo-mark--light { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); box-shadow: 0 2px 10px rgba(181,147,106,0.35); }
+
+    /* ── LOADING SCREEN ────────────────────────────── */
+    .loader-screen {
+      position: fixed; inset: 0; z-index: 500;
+      background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 22px;
+      transition: opacity 0.5s var(--ease-out), visibility 0.5s var(--ease-out);
+    }
+    .loader-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-mark {
+      width: 56px; height: 56px; border-radius: 16px;
+      animation: loaderPulse 1.8s var(--ease-out) infinite;
+    }
+    .loader-wordmark {
+      font-family: var(--font-display); font-size: 0.95rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--text);
+    }
+    .loader-track {
+      width: 140px; height: 2px; border-radius: 2px; background: var(--border); overflow: hidden;
+    }
+    .loader-fill {
+      width: 30%; height: 100%; border-radius: 2px;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      animation: loaderSlide 1.4s var(--ease-out) infinite;
+    }
+    @keyframes loaderPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.85; }
+    }
+    @keyframes loaderSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(330%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .loader-mark { animation: none; }
+      .loader-fill { animation: none; width: 100%; }
+    }
+
+    /* ── BRAND STORY ───────────────────────────────── */
+    .story-section { padding: 90px 24px; background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .story-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: center; }
+    .story-mark-block { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+    .story-mark { width: 64px; height: 64px; border-radius: 18px; }
+    .story-mark svg { width: 30px; height: 30px; }
+    .story-quote {
+      font-family: var(--font-display); font-style: italic; font-size: 1.3rem;
+      line-height: 1.5; color: var(--text); letter-spacing: -0.01em;
+    }
+    .story-quote-attribution { font-size: 0.8rem; color: var(--text-3); font-weight: 500; }
+    .story-body p { font-size: 1rem; line-height: 1.8; color: var(--text-2); margin-bottom: 18px; }
+    .story-body p:last-child { margin-bottom: 0; }
+    .story-stats-row { display: flex; gap: 36px; margin-top: 32px; flex-wrap: wrap; }
+    .story-stat-num { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--text); }
+    .story-stat-label { font-size: 0.75rem; color: var(--text-3); margin-top: 2px; }
+
+    @media (max-width: 768px) {
+      .story-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    /* ── CTA FOOTER ───────────────────────────────── */
+    .cta-section {
+      padding: 100px 24px;
+      text-align: center;
+      background: var(--text); color: #fff;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 50% 0%, rgba(181,147,106,0.18) 0%, transparent 60%);
+    }
+    .cta-section .container { position: relative; z-index: 1; }
+    .cta-section .t-section { color: #fff; margin-bottom: 16px; }
+    .cta-section .t-body { color: rgba(255,255,255,0.6); margin-bottom: 40px; max-width: 460px; margin-left: auto; margin-right: auto; }
+    .cta-actions { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-cta-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #fff; border: none; border-radius: 10px;
+      padding: 14px 32px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 18px rgba(181,147,106,0.4);
+    }
+    .btn-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(181,147,106,0.5); }
+    .btn-cta-ghost {
+      background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 10px;
+      padding: 14px 22px; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-cta-ghost:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .cta-note { margin-top: 20px; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    .footer { background: var(--text); padding: 72px 24px 0; }
+    .footer-top {
+      max-width: 1080px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;
+      padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand-col { max-width: 280px; }
+    .footer-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
+    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.45); line-height: 1.65; margin-bottom: 22px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .footer-social a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .footer-col-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 18px;
+    }
+    .footer-col a {
+      display: block; font-size: 0.875rem; color: rgba(255,255,255,0.55);
+      text-decoration: none; margin-bottom: 13px; transition: color 0.15s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 24px 0 28px;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom-links { display: flex; gap: 18px; }
+    .footer-bottom-links a { font-size: 0.78rem; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.15s; }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.65); }
+
+    @media (max-width: 768px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+      .footer-brand-col { grid-column: 1 / -1; max-width: none; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ── Animations ───────────────────────────────── */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ringFill {
+      to { stroke-dashoffset: 176; } /* ~75% of 703 */
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── MOBILE ───────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-hamburger {
+        display: flex; flex-direction: column; gap: 5px;
+        background: none; border: none; cursor: pointer; padding: 4px;
+      }
+      .nav-hamburger span {
+        display: block; width: 22px; height: 2px;
+        background: var(--text); border-radius: 2px; transition: all 0.2s;
+      }
+      .features-grid { grid-template-columns: 1fr; }
+      .ai-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .price-card { padding: 40px 28px; }
+      .hero-trust { gap: 16px; }
+      .hero-divider { display: none; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .btn-primary, .btn-gold, .btn-ghost { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ── Mobile Nav Drawer ───────────────────────── */
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; z-index: 99;
+      background: var(--bg); padding: 80px 24px 40px;
+      flex-direction: column; gap: 4px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      display: block; padding: 14px 18px; border-radius: var(--radius-md);
+      font-size: 1.1rem; font-weight: 500; color: var(--text-2);
+      text-decoration: none; transition: background 0.15s;
+    }
+    .mobile-nav a:hover { background: var(--surface); color: var(--text); }
+    .mobile-nav-cta { margin-top: 24px; }
+  </style>
+</head>
+<body>
+
+<!-- ── LOADING SCREEN ───────────────────────────────── -->
+<div class="loader-screen" id="loaderScreen">
+  <div class="loader-mark logo-mark" style="width:56px;height:56px;border-radius:16px;">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="loaderLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D4B896"/>
+          <stop offset="100%" stop-color="#B5936A"/>
+        </linearGradient>
+      </defs>
+      <path d="M12 2L21 20H16.5L12 10.5L7.5 20H3L12 2Z" fill="url(#loaderLogoGrad)"/>
+      <circle cx="12" cy="14.5" r="1.4" fill="url(#loaderLogoGrad)"/>
+    </svg>
+  </div>
+  <div class="loader-wordmark">AAYNEX</div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+<noscript><style>.loader-screen{display:none!important;}</style></noscript>
+
+<!-- ── NAVIGATION ─────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-mark" style="width:32px;height:32px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <defs>
+          <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D4B896"/>
+            <stop offset="100%" stop-color="#B5936A"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2L21 20H16.5L12 10.5L7.5 20H3L12 2Z" fill="url(#navLogoGrad)"/>
+        <circle cx="12" cy="14.5" r="1.4" fill="url(#navLogoGrad)"/>
+      </svg>
+    </div>
+    <span class="nav-logo-name">AAYNEX</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#ai-tools">AI Tools</a></li>
+    <li><a href="#studio">Glow-Up Studio</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-cta">
+    <span class="premium-badge">
+      <svg width="11" height="11" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l1.8 5.4H14l-4.6 3.4 1.8 5.4L7 11 2.8 14.2l1.8-5.4L0 5.4h5.2z"/></svg>
+      Premium Edition
+    </span>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScclFB7LVq9WHtmPKPlxT-5NMOxLMNhk134taejDSR1XE5UNg/viewform" target="_blank" rel="noopener" class="btn-nav">Get Started</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#demo" onclick="closeMobileNav()">Demo</a>
+  <a href="#story" onclick="closeMobileNav()">Our Story</a>
+  <a href="#features" onclick="closeMobileNav()">Features</a>
+  <a href="#ai-tools" onclick="closeMobileNav()">AI Tools</a>
+  <a href="#studio" onclick="closeMobileNav()">Glow-Up Studio</a>
+  <a href="#pricing" onclick="closeMobileNav()">Pricing</a>
+  <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+  <div class="mobile-nav-cta">
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScclFB7LVq9WHtmPKPlxT-5NMOxLMNhk134taejDSR1XE5UNg/viewform" target="_blank" rel="noopener" class="btn-gold" onclick="closeMobileNav()" style="display:flex;justify-content:center;">Get Started — NPR 49</a>
+  </div>
+</div>
+
+<!-- ── HERO ───────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-pill">
+      <div class="hero-pill-dot">✨</div>
+      <span><strong>AAYNEX Premium</strong> &mdash; Launch offer, NPR 49</span>
+    </div>
+    <h1 class="t-hero">
+      Your personal<br/>
+      <span class="hero-italic">glow-up</span> studio,<br/>
+      powered by AI.
+    </h1>
+    <p class="hero-sub">
+      Skin analysis, outfit rating, hair care, and wellness tracking — 
+      all in one beautifully designed app built for Nepal.
+    </p>
+    <div class="hero-actions">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScclFB7LVq9WHtmPKPlxT-5NMOxLMNhk134taejDSR1XE5UNg/viewform" target="_blank" rel="noopener" class="btn-gold">
+        Get Started — NPR 49 &rarr;
+      </a>
+      <a href="#ai-tools" class="btn-ghost">
+        See how it works
+      </a>
+    </div>
+    <div class="hero-trust">
+      <div class="hero-trust-item">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l1.8 5.4H14l-4.6 3.4 1.8 5.4L7 11 2.8 14.2l1.8-5.4L0 5.4h5.2z"/></svg>
+        AI-powered analysis
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-trust-item">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1a6 6 0 100 12A6 6 0 007 1zm0 4v4m0-6h.01"/></svg>
+        Full access, one-time NPR 49
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-trust-item">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="12" height="9" rx="2"/><path d="M4 4V3a3 3 0 016 0v1"/></svg>
+        Your data stays private
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GLOW RING + HERO VISUAL ─────────────────────── -->
+<section class="glow-ring-section">
+  <div class="glow-ring-wrap reveal">
+    <svg class="glow-ring-svg" viewBox="0 0 230 230">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#D4B896"/>
+          <stop offset="50%" style="stop-color:#B5936A"/>
+          <stop offset="100%" style="stop-color:#8A6A45"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <circle class="glow-ring-track" cx="115" cy="115" r="101"/>
+      <circle class="glow-ring-fill" cx="115" cy="115" r="101" filter="url(#glow)"/>
+    </svg>
+    <div class="glow-ring-center">
+      <div class="glow-ring-score" id="scoreCount">0</div>
+      <div class="glow-ring-label">Glow Score</div>
+      <div class="glow-ring-sub">↑ Excellent</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMO VIDEO ────────────────────────────────────── -->
+<section class="demo-section" id="demo">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="t-eyebrow">See it in action</p>
+      <h2 class="t-section">Watch the full demo</h2>
+      <p class="t-body" style="max-width:500px;margin:0 auto;">
+        See every AI feature, tracker, and glow-up tool — all in under a few minutes.
+      </p>
+    </div>
+    <div class="demo-video-wrap reveal">
+      <video
+        class="demo-video"
+        controls
+        preload="metadata"
+        playsinline
+        poster="AAYNEX_Demo_Poster.jpg"
+      >
+        <source src="AAYNEX_Demo_Video.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="demo-video-badge">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l1.8 5.4H14l-4.6 3.4 1.8 5.4L7 11 2.8 14.2l1.8-5.4L0 5.4h5.2z"/></svg>
+        Full Product Demo
+      </div>
+    </div>
+    <div class="demo-cta reveal reveal-delay-1">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScclFB7LVq9WHtmPKPlxT-5NMOxLMNhk134taejDSR1XE5UNg/viewform" target="_blank" rel="noopener" class="btn-gold">
+        Get AAYNEX — NPR 49 &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ──────────────────────────────────────── -->
+<section class="stats-section" id="stats">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat-cell">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="t-small">AI-powered tools</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">49<span>rs</span></div>
+        <div class="t-small">One-time, lifetime access</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">∞<span></span></div>
+        <div class="t-small">Unlimited access</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="t-small">Made for Nepal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BRAND STORY ────────────────────────────────── -->
+<section class="story-section" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-mark-block reveal">
+        <div class="story-mark logo-mark">
+          <svg viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="storyLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D4B896"/>
+                <stop offset="100%" stop-color="#B5936A"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 2L21 20H16.5L12 10.5L7.5 20H3L12 2Z" fill="url(#storyLogoGrad)"/>
+            <circle cx="12" cy="14.5" r="1.4" fill="url(#storyLogoGrad)"/>
+          </svg>
+        </div>
+        <p class="story-quote">"We built the glow-up tool we wished existed &mdash; quiet, considered, and genuinely useful every day."</p>
+        <p class="story-quote-attribution">&mdash; The AAYNEX Team</p>
+      </div>
+      <div class="story-body reveal reveal-delay-1">
+        <p class="t-eyebrow" style="margin-bottom:14px;display:block;">Our story</p>
+        <p>AAYNEX started from a simple frustration: most beauty and wellness apps are either bloated with ads, or built for someone else's skin, climate, and routine entirely.</p>
+        <p>We set out to build something different &mdash; a single, focused studio that brings AI-powered analysis, daily habit-building, and genuine progress tracking into one calm, well-designed space. No clutter, no noise, just tools that respect your time and your routine.</p>
+        <p>Every detail, from the Glow-Up Score to the achievement badges, exists to make consistency easier &mdash; not to gamify your attention. That's the difference between a feature and a philosophy.</p>
+        <div class="story-stats-row">
+          <div>
+            <div class="story-stat-num">10+</div>
+            <div class="story-stat-label">AI-powered tools</div>
+          </div>
+          <div>
+            <div class="story-stat-num">1</div>
+            <div class="story-stat-label">Focused platform</div>
+          </div>
+          <div>
+            <div class="story-stat-num">∞</div>
+            <div class="story-stat-label">Updates, no extra cost</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ───────────────────────────────────── -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="t-eyebrow">Everything in one place</p>
+      <h2 class="t-section">Built for your entire glow-up journey</h2>
+      <p class="t-body" style="max-width:500px;margin:0 auto;">
+        Not just a tracker — a full beauty intelligence platform that learns your skin, style, and goals.
+      </p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">💆</div>
+        <div class="t-card-title">Skin Analysis</div>
+        <p class="t-small">Upload a photo, get a detailed report on skin tone, undertone, hydration, and personalized care recommendations.</p>
+      </div>
+      <div class="feature-card featured reveal reveal-delay-1">
+        <div class="feature-icon">👗</div>
+        <div class="t-card-title">Outfit Rating</div>
+        <p class="t-small">Score your OOTD with AI. Get color harmony, occasion match, and confidence scores with "why this score?" breakdowns.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">💇</div>
+        <div class="t-card-title">Hair Analysis</div>
+        <p class="t-small">Identify your hair type, texture, and health — then get a custom routine tailored to Nepal's climate.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">🧘</div>
+        <div class="t-card-title">Wellness Tracker</div>
+        <p class="t-small">Log sleep, water, mood, and exercise. Watch your Glow Score rise as your habits improve over 30 days.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">📊</div>
+        <div class="t-card-title">Glow Report PDF</div>
+        <p class="t-small">Export a beautiful, shareable Glow Report PDF capturing your analysis, progress, and recommendations.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">🏆</div>
+        <div class="t-card-title">Premium Badges</div>
+        <p class="t-small">Unlock medallion-style achievement badges as you build streaks, hit XP milestones, and level up — all tracked in your dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AI TOOLS ───────────────────────────────────── -->
+<section class="ai-section" id="ai-tools">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="t-eyebrow">Powered by Claude AI</p>
+      <h2 class="t-section">Real AI. Real results.</h2>
+      <p class="t-body" style="max-width:500px;margin:0 auto;">
+        Every analysis uses state-of-the-art vision AI — not generic filters. 
+        Your photo, real pixel analysis, personalized insights.
+      </p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card reveal">
+        <div class="ai-card-head">
+          <span style="font-size:24px">🔬</span>
+          <span class="ai-chip">AI Feature</span>
+        </div>
+        <div class="t-card-title" style="margin-bottom:8px">Skin Photo Analysis</div>
+        <p class="t-body">Upload a selfie and receive pixel-level analysis of skin tone, undertone, texture, and pore visibility — with actionable skincare steps.</p>
+      </div>
+      <div class="ai-card reveal reveal-delay-1">
+        <div class="ai-card-head">
+          <span style="font-size:24px">✨</span>
+          <span class="ai-chip">AI Feature</span>
+        </div>
+        <div class="t-card-title" style="margin-bottom:8px">Outfit Intelligence</div>
+        <p class="t-body">Beyond "nice outfit" — get scores for Color Harmony, Trend Alignment, Confidence Match, and Occasion Suitability with detailed explanations.</p>
+      </div>
+      <div class="ai-card reveal reveal-delay-2">
+        <div class="ai-card-head">
+          <span style="font-size:24px">💡</span>
+          <span class="ai-chip">AI Feature</span>
+        </div>
+        <div class="t-card-title" style="margin-bottom:8px">Hair Type Detection</div>
+        <p class="t-body">From photo to full hair profile: curl pattern, porosity estimate, scalp health indicators, and a 5-step personalized care routine.</p>
+      </div>
+      <div class="ai-card reveal reveal-delay-3">
+        <div class="ai-card-head">
+          <span style="font-size:24px">🤖</span>
+          <span class="ai-chip">AI Feature</span>
+        </div>
+        <div class="t-card-title" style="margin-bottom:8px">AAYNEX AI Assistant</div>
+        <p class="t-body">Chat with your personal beauty AI. Ask anything about skincare, hair, makeup, or wellness — always context-aware, never generic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GLOW-UP STUDIO AI (premium dashboard) ───────── -->
+<section class="studio-section" id="studio">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="t-eyebrow">Your members' dashboard</p>
+      <h2 class="t-section">Glow-Up Studio AI</h2>
+      <p class="t-body" style="max-width:540px;margin:0 auto;">
+        Check in daily, earn badges, and track your journey toward your next milestone. Saved privately on this device.
+      </p>
+    </div>
+
+    <div class="studio-shell reveal">
+      <div class="dash-kpi-row">
+        <div class="dash-kpi">
+          <div class="dash-kpi-label">Glow-Up Score</div>
+          <div class="dash-kpi-value"><span id="kpiScore">0</span><span class="dash-kpi-unit">/100</span></div>
+          <div class="dash-kpi-foot dash-kpi-foot--gold">Live</div>
+        </div>
+        <div class="dash-kpi-divider"></div>
+        <div class="dash-kpi">
+          <div class="dash-kpi-label">Level</div>
+          <div class="dash-kpi-value"><span id="kpiLevel">1</span></div>
+          <div class="dash-kpi-foot" id="kpiLevelTitle">Fresh Start</div>
+        </div>
+        <div class="dash-kpi-divider"></div>
+        <div class="dash-kpi">
+          <div class="dash-kpi-label">Streak</div>
+          <div class="dash-kpi-value"><span id="kpiStreak">0</span><span class="dash-kpi-unit">days</span></div>
+          <div class="dash-kpi-foot" id="kpiStreakFoot">Start today</div>
+        </div>
+        <div class="dash-kpi-divider"></div>
+        <div class="dash-kpi">
+          <div class="dash-kpi-label">Total XP</div>
+          <div class="dash-kpi-value"><span id="kpiXp">0</span></div>
+          <div class="dash-kpi-foot" id="kpiBadgesFoot">0 badges earned</div>
+        </div>
+      </div>
+      <div class="dash-greeting-wrap">
+        <div class="dash-greeting-row">
+          <div>
+            <div class="dash-greeting-name" id="dashGreetingName">Welcome back</div>
+            <div class="dash-greeting-sub" id="dashGreetingSub">Here's where your glow-up stands today.</div>
+          </div>
+          <div class="dash-tier-chip">
+            <svg width="11" height="11" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l1.8 5.4H14l-4.6 3.4 1.8 5.4L7 11 2.8 14.2l1.8-5.4L0 5.4h5.2z"/></svg>
+            Premium Member
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-top">
+        <!-- Score + Level + XP -->
+        <div class="studio-id">
+          <div class="studio-id-row">
+            <div class="studio-ring-mini">
+              <svg viewBox="0 0 80 80">
+                <circle class="ring-track" cx="40" cy="40" r="36"/>
+                <circle class="ring-fill" id="studioRingFill" cx="40" cy="40" r="36"/>
+              </svg>
+              <div class="studio-ring-mini-num" id="studioScoreNum">0</div>
+            </div>
+            <div>
+              <div class="studio-id-name">Glow-Up Score</div>
+              <div class="studio-id-level">Level <span id="studioLevelNum">1</span> &middot; <span id="studioLevelTitle">Fresh Start</span></div>
+            </div>
+          </div>
+          <div class="studio-xp-bar-wrap">
+            <div class="studio-xp-label">
+              <span>XP toward next level</span>
+              <strong id="studioXpLabel">0 / 100 XP</strong>
+            </div>
+            <div class="studio-xp-track"><div class="studio-xp-fill" id="studioXpFill"></div></div>
+          </div>
+        </div>
+
+        <!-- Streak + Tip -->
+        <div class="studio-streak">
+          <div class="studio-streak-top">
+            <div class="studio-streak-flame">🔥</div>
+            <div>
+              <div class="studio-streak-num"><span id="studioStreakNum">0</span> <span>day streak</span></div>
+              <div class="studio-streak-sub" id="studioStreakSub">Complete a mission today to start your streak.</div>
+            </div>
+          </div>
+          <div class="studio-tip">
+            <div class="studio-tip-icon">💡</div>
+            <div class="studio-tip-text" id="studioTipText"><strong>Tip:</strong> Complete your first mission to get a personalized tip here.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Premium Badges -->
+      <div class="badges-row">
+        <div class="badges-row-head">
+          <div class="badges-row-title">Achievement badges</div>
+          <div class="badges-row-count"><strong id="badgesUnlockedCount">0</strong>/<span id="badgesTotalCount">8</span> unlocked</div>
+        </div>
+        <div class="badge-grid" id="badgeGrid"><!-- injected by JS --></div>
+      </div>
+
+      <!-- Progress Milestones -->
+      <div class="milestones-wrap">
+        <div class="milestones-head">
+          <div class="milestones-title">Progress milestones</div>
+          <div class="milestones-sub">Based on total XP earned</div>
+        </div>
+        <div class="milestone-list" id="milestoneList"><!-- injected by JS --></div>
+      </div>
+
+      <!-- Daily Missions -->
+      <div class="studio-missions">
+        <div class="studio-missions-head">
+          <div class="studio-missions-title">Today's missions</div>
+          <div class="studio-missions-count"><strong id="studioMissionsDone">0</strong>/<span id="studioMissionsTotal">4</span> complete</div>
+        </div>
+        <div class="studio-mission-list" id="studioMissionList"><!-- injected by JS --></div>
+        <div class="studio-missions-foot">
+          <div class="studio-reset-note">Missions refresh every day at midnight, your time.</div>
+          <button class="btn-ghost" id="studioResetBtn" style="padding:9px 16px;font-size:0.825rem;">Reset my progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="studio-toast" id="studioToast"><span class="studio-toast-icon">✦</span><span id="studioToastMsg"></span></div>
+</section>
+
+<!-- ── ONBOARDING (first visit only) ───────────────── -->
+<div class="onboard-overlay" id="onboardOverlay">
+  <div class="onboard-card">
+    <div class="onboard-steps-dots">
+      <div class="onboard-dot active" data-dot="1"></div>
+      <div class="onboard-dot" data-dot="2"></div>
+      <div class="onboard-dot" data-dot="3"></div>
+    </div>
+
+    <!-- Step 1: Name -->
+    <div class="onboard-step" data-step="1">
+      <p class="t-eyebrow onboard-eyebrow">Step 1 of 3</p>
+      <div class="onboard-title">Welcome to AAYNEX Premium</div>
+      <p class="onboard-sub">Let's personalize your Glow-Up Studio. What should we call you?</p>
+      <input type="text" class="onboard-input" id="onboardNameInput" placeholder="Your first name" maxlength="24" />
+    </div>
+
+    <!-- Step 2: Goal -->
+    <div class="onboard-step" data-step="2" style="display:none;">
+      <p class="t-eyebrow onboard-eyebrow">Step 2 of 3</p>
+      <div class="onboard-title">What's your main focus?</div>
+      <p class="onboard-sub">We'll tailor your daily missions and tips around this.</p>
+      <div class="onboard-options" id="onboardGoalOptions">
+        <button class="onboard-option" data-goal="skin">
+          <span class="onboard-option-icon">💆</span>
+          <span><span class="onboard-option-label">Skin &amp; Glow</span><br/><span class="onboard-option-desc">Hydration, routine consistency, skin health</span></span>
+        </button>
+        <button class="onboard-option" data-goal="style">
+          <span class="onboard-option-icon">👗</span>
+          <span><span class="onboard-option-label">Style &amp; Confidence</span><br/><span class="onboard-option-desc">Outfits, color harmony, daily polish</span></span>
+        </button>
+        <button class="onboard-option" data-goal="wellness">
+          <span class="onboard-option-icon">🧘</span>
+          <span><span class="onboard-option-label">Wellness &amp; Balance</span><br/><span class="onboard-option-desc">Sleep, water, mood, movement</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3: Starting point -->
+    <div class="onboard-step" data-step="3" style="display:none;">
+      <p class="t-eyebrow onboard-eyebrow">Step 3 of 3</p>
+      <div class="onboard-title">Where are you starting from?</div>
+      <p class="onboard-sub">This just shapes how your tips are framed — there's no wrong answer.</p>
+      <div class="onboard-options" id="onboardLevelOptions">
+        <button class="onboard-option" data-pace="new">
+          <span class="onboard-option-icon">🌱</span>
+          <span><span class="onboard-option-label">Just getting started</span><br/><span class="onboard-option-desc">New to tracking routines</span></span>
+        </button>
+        <button class="onboard-option" data-pace="returning">
+          <span class="onboard-option-icon">🔁</span>
+          <span><span class="onboard-option-label">Getting back into it</span><br/><span class="onboard-option-desc">Had a routine before, restarting</span></span>
+        </button>
+        <button class="onboard-option" data-pace="consistent">
+          <span class="onboard-option-icon">⭐</span>
+          <span><span class="onboard-option-label">Already fairly consistent</span><br/><span class="onboard-option-desc">Looking to optimize further</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="onboard-actions">
+      <button class="onboard-skip" id="onboardSkipBtn">Skip for now</button>
+      <button class="onboard-next" id="onboardNextBtn">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRICING ────────────────────────────────────── -->
+<section class="price-section" id="pricing" style="padding-top:80px;">
+  <div class="price-card reveal">
+    <div class="price-badge">🇳🇵 Limited launch offer for Nepal</div>
+    <div class="price-amount">
+      <span class="price-curr">NPR</span>
+      <span class="price-num">49</span>
+      <span class="price-was">NPR 199</span>
+    </div>
+    <p class="price-desc">One-time payment. No subscriptions. Full access, forever.</p>
+    <ul class="price-features">
+      <li><div class="check-icon">✓</div> All 10+ AI-powered beauty tools</li>
+      <li><div class="check-icon">✓</div> Unlimited skin, hair & outfit analyses</li>
+      <li><div class="check-icon">✓</div> 30-day Glow-Up program with daily missions</li>
+      <li><div class="check-icon">✓</div> Premium achievement badges &amp; milestones</li>
+      <li><div class="check-icon">✓</div> Exportable Glow Report PDF</li>
+      <li><div class="check-icon">✓</div> Dark mode + accent color themes</li>
+      <li><div class="check-icon">✓</div> AAYNEX AI Assistant chat</li>
+      <li><div class="check-icon">✓</div> Lifetime updates included</li>
+    </ul>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScclFB7LVq9WHtmPKPlxT-5NMOxLMNhk134taejDSR1XE5UNg/viewform" target="_blank" rel="noopener" class="btn-gold" style="width:100%;justify-content:center;font-size:1rem;padding:16px;">
+      Get AAYNEX Glow-Up Studio &rarr;
+    </a>
+    <div class="price-guarantee">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 1L8.3 5H12L9 7.5l1.2 4L6.5 9.2 3.3 11.5 4.5 7.5 1.5 5h3.7z"/></svg>
+      Trusted by beauty lovers across Nepal
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────────── -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="t-eyebrow">Loved across Nepal</p>
+      <h2 class="t-section">Real reviews, real glow-ups</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-body">"The skin analysis is shockingly accurate. It identified my dehydration issue before my dermatologist did. Worth every paisa."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div>
+            <div class="testimonial-name">Priya Maharjan</div>
+            <div class="testimonial-loc">Lalitpur</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-body">"The outfit scorer changed how I dress for work. I actually understand color harmony now. The AI explanations are so helpful."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">S</div>
+          <div>
+            <div class="testimonial-name">Sita Rai</div>
+            <div class="testimonial-loc">Pokhara</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-body">"Only NPR 49 for this much value? The wellness tracker alone made me drink 2 extra glasses of water daily."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Anisha Tamang</div>
+            <div class="testimonial-loc">Kathmandu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ────────────────────────────────────────── -->
+<section class="faq-section" id="faq">
+  <div class="container--narrow">
+    <div class="section-header reveal">
+      <p class="t-eyebrow">Questions answered</p>
+      <h2 class="t-section">Frequently asked</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What does it cost?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">AAYNEX Glow-Up Studio is NPR 49 as a limited launch offer (regular price NPR 199) — a one-time payment for lifetime access to all 10+ AI tools, unlimited analyses, the Glow Report PDF export, wellness tracker, achievements system, and all future updates. No monthly fees, no hidden charges, ever.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How does the AI analysis work?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">You upload a photo directly in the app. It's sent securely to Claude AI (by Anthropic), which performs pixel-level analysis and returns detailed, personalized insights. Your photo is never stored on any server — it's processed and discarded immediately.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is my data private?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. All your personal data — wellness logs, tracker entries, achievements — is stored locally in your browser using localStorage. It never leaves your device. Photos are processed in real-time and immediately discarded.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Does it work on mobile?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Yes — AAYNEX Glow-Up Studio is fully responsive and works beautifully on any smartphone browser. No app download required.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What if I'm not satisfied?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">We're confident you'll love it. If you have any issues, reach out directly and we'll make it right. At just NPR 49, it's intentionally accessible — we want every Nepali beauty lover to be able to use it.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────── -->
+<section class="cta-section">
+  <div class="container">
+    <p class="t-eyebrow" style="color:var(--gold-light);margin-bottom:16px;">Start your glow-up today</p>
+    <h2 class="t-section">Your best skin, hair &amp;<br/>style — all in one place.</h2>
+    <p class="t-body">Join Nepal's growing community of women investing in themselves. Just NPR 49.</p>
+    <div class="cta-actions">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScclFB7LVq9WHtmPKPlxT-5NMOxLMNhk134taejDSR1XE5UNg/viewform" target="_blank" rel="noopener" class="btn-cta-primary">Get started — NPR 49</a>
+      <a href="#features" class="btn-cta-ghost">Explore features</a>
+    </div>
+    <p class="cta-note">NPR 49 one-time &bull; Lifetime access &bull; No subscription</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand-col">
+      <div class="footer-brand-row">
+        <div class="logo-mark logo-mark--light" style="width:30px;height:30px;border-radius:9px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L21 20H16.5L12 10.5L7.5 20H3L12 2Z" fill="#fff"/>
+            <circle cx="12" cy="14.5" r="1.4" fill="#fff"/>
+          </svg>
+        </div>
+        <span class="footer-name">AAYNEX</span>
+      </div>
+      <p class="footer-tagline">A focused, AI-powered glow-up studio &mdash; skincare, style, and wellness tracking, designed with quiet luxury in mind.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.05.01 4.12.06 1.06.05 1.79.22 2.43.46.66.26 1.22.6 1.76 1.15.55.54.89 1.1 1.15 1.76.24.64.41 1.37.46 2.43.05 1.07.06 1.42.06 4.12s-.01 3.05-.06 4.12c-.05 1.06-.22 1.79-.46 2.43-.26.66-.6 1.22-1.15 1.76-.54.55-1.1.89-1.76 1.15-.64.24-1.37.41-2.43.46-1.07.05-1.42.06-4.12.06s-3.05-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.46-.66-.26-1.22-.6-1.76-1.15-.55-.54-.89-1.1-1.15-1.76-.24-.64-.41-1.37-.46-2.43C2.01 15.05 2 14.7 2 12s.01-3.05.06-4.12c.05-1.06.22-1.79.46-2.43.26-.66.6-1.22 1.15-1.76.54-.55 1.1-.89 1.76-1.15.64-.24 1.37-.41 2.43-.46C8.95 2.01 9.3 2 12 2zm0 1.8c-2.65 0-2.97.01-4.02.06-.86.04-1.32.18-1.63.3-.41.16-.7.35-1.01.66-.31.31-.5.6-.66 1.01-.12.31-.26.77-.3 1.63-.05 1.05-.06 1.37-.06 4.02s.01 2.97.06 4.02c.04.86.18 1.32.3 1.63.16.41.35.7.66 1.01.31.31.6.5 1.01.66.31.12.77.26 1.63.3 1.05.05 1.37.06 4.02.06s2.97-.01 4.02-.06c.86-.04 1.32-.18 1.63-.3.41-.16.7-.35 1.01-.66.31-.31.5-.6.66-1.01.12-.31.26-.77.3-1.63.05-1.05.06-1.37.06-4.02s-.01-2.97-.06-4.02c-.04-.86-.18-1.32-.3-1.63a2.7 2.7 0 0 0-.66-1.01 2.7 2.7 0 0 0-1.01-.66c-.31-.12-.77-.26-1.63-.3-1.05-.05-1.37-.06-4.02-.06zm0 3.06a5.14 5.14 0 1 1 0 10.28 5.14 5.14 0 0 1 0-10.28zm0 1.8a3.34 3.34 0 1 0 0 6.68 3.34 3.34 0 0 0 0-6.68zm5.34-3.45a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-2.5-2.6c-.07-.3-.1-.6-.1-.9h-3.04v13.3a2.9 2.9 0 1 1-2.06-2.78V9.66a6.1 6.1 0 0 0-1-.08A6.1 6.1 0 0 0 1.8 15.7 6.1 6.1 0 0 0 7.9 21.8a6.1 6.1 0 0 0 6.1-6.1V9.4a7.4 7.4 0 0 0 4.3 1.38V7.7c-.6 0-1.2-.1-1.7-.32-.02 0 0 .44 0 .44z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.2c0-.87.24-1.46 1.5-1.46H16.5V4.1C16.06 4.05 14.9 4 13.6 4 10.9 4 9 5.66 9 8.86v1.64H6.5v3H9V21h4.5z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Product</div>
+      <a href="#features">Features</a>
+      <a href="#ai-tools">AI Tools</a>
+      <a href="#studio">Glow-Up Studio</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Company</div>
+      <a href="#story">Our Story</a>
+      <a href="#faq">FAQ</a>
+      <a href="#">Support</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Legal</div>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Refund Policy</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 AAYNEX. All rights reserved. Made with care in Nepal.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Status</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Loading screen — hide shortly after load, with a graceful minimum display time
+  (function () {
+    const loader = document.getElementById('loaderScreen');
+    if (!loader) return;
+    const minDisplay = 600;
+    const start = Date.now();
+    function hideLoader() {
+      const elapsed = Date.now() - start;
+      const wait = Math.max(0, minDisplay - elapsed);
+      setTimeout(() => loader.classList.add('hidden'), wait);
+    }
+    if (document.readyState === 'complete') {
+      hideLoader();
+    } else {
+      window.addEventListener('load', hideLoader);
+      // Fallback in case 'load' is delayed by slow external resources (fonts, etc.)
+      setTimeout(hideLoader, 2500);
+    }
+  })();
+
+  // Scroll nav shadow
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  // Mobile nav
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+  });
+  function closeMobileNav() { mobileNav.classList.remove('open'); }
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Glow score count-up
+  const scoreEl = document.getElementById('scoreCount');
+  let started = false;
+  const scoreObs = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !started) {
+      started = true;
+      let val = 0; const target = 87;
+      const interval = setInterval(() => {
+        val = Math.min(val + 2, target);
+        scoreEl.textContent = val;
+        if (val >= target) clearInterval(interval);
+      }, 28);
+    }
+  });
+  scoreObs.observe(scoreEl);
+
+  /* ════════════════════════════════════════════════════
+     GLOW-UP STUDIO AI — XP / Levels / Missions / Streaks
+     All state is namespaced and stored in localStorage only.
+     ════════════════════════════════════════════════════ */
+  (function () {
+    const STORAGE_KEY = 'aaynex_glowup_studio_v2';
+
+    // Level thresholds — cumulative XP required to REACH each level.
+    const LEVELS = [
+      { level: 1,  title: 'Fresh Start',     xp: 0    },
+      { level: 2,  title: 'Glow Seeker',     xp: 100  },
+      { level: 3,  title: 'Routine Builder', xp: 250  },
+      { level: 4,  title: 'Consistent Glow', xp: 450  },
+      { level: 5,  title: 'Glow Enthusiast', xp: 700  },
+      { level: 6,  title: 'Radiance Rising', xp: 1000 },
+      { level: 7,  title: 'Glow Specialist', xp: 1400 },
+      { level: 8,  title: 'Style Strategist',xp: 1900 },
+      { level: 9,  title: 'Glow Icon',       xp: 2500 },
+      { level: 10, title: 'AAYNEX Legend',   xp: 3200 },
+    ];
+
+    // Mission pool — a random subset of MISSIONS_PER_DAY is chosen, seeded by date so it's stable all day.
+    const MISSION_POOL = [
+      { id: 'water',    name: 'Drink 8 glasses of water',     desc: 'Hydration check-in for your skin', xp: 15 },
+      { id: 'skincare', name: 'Complete your skincare routine',desc: 'Morning or night, log it once',     xp: 20 },
+      { id: 'sleep',    name: 'Log 7+ hours of sleep',        desc: 'Rest is part of the glow',          xp: 15 },
+      { id: 'outfit',   name: 'Try the Outfit Rating tool',   desc: 'Score today\'s look',                xp: 20 },
+      { id: 'move',     name: 'Move your body for 20 minutes',desc: 'Walk, stretch, or workout',          xp: 15 },
+      { id: 'hair',     name: 'Do a hair care step',          desc: 'Oil, mask, or scalp massage',        xp: 15 },
+      { id: 'mood',     name: 'Log today\'s mood',            desc: 'A quick wellness check-in',          xp: 10 },
+      { id: 'checkin',  name: 'Open your Glow Report',        desc: 'Review your progress',               xp: 10 },
+      { id: 'sun',      name: 'Apply SPF today',              desc: 'Sun protection, every single day',   xp: 15 },
+      { id: 'reflect',  name: 'Write one glow-up reflection', desc: 'What\'s working for you lately?',    xp: 15 },
+    ];
+    const MISSIONS_PER_DAY = 4;
+
+    // Premium achievement badges — each has an unlock condition evaluated against full state.
+    const BADGES = [
+      { id: 'first-step',  icon: '✦', name: 'First Step',
+        test: (s) => totalMissionsCompleted(s) >= 1 },
+      { id: 'centurion',   icon: '◆', name: 'Centurion',
+        test: (s) => s.xp >= 100 },
+      { id: 'week-one',    icon: '🔥', name: 'Week One',
+        test: (s) => s.streak >= 7 },
+      { id: 'consistent',  icon: '◈', name: 'Consistent',
+        test: (s) => s.perfectDayCount >= 3 },
+      { id: 'half-century',icon: '★', name: 'Half-Century',
+        test: (s) => s.xp >= 500 },
+      { id: 'fortnight',   icon: '🔥', name: 'Two-Week Streak',
+        test: (s) => s.streak >= 14 },
+      { id: 'specialist',  icon: '◆', name: 'Glow Specialist',
+        test: (s) => getLevelInfo(s.xp).current.level >= 7 },
+      { id: 'legend',      icon: '👑', name: 'AAYNEX Legend',
+        test: (s) => getLevelInfo(s.xp).current.level >= 10 },
+    ];
+
+    // Progress milestones — mirrors level thresholds, framed as a long-term journey.
+    const MILESTONES = [
+      { xp: 0,    name: 'Begin your glow-up',     desc: 'Create your first day of momentum',      reward: 'Level 1' },
+      { xp: 100,  name: 'Build the habit',        desc: 'Your routine starts to take shape',       reward: 'Level 2' },
+      { xp: 250,  name: 'Find your rhythm',       desc: 'Consistency becomes second nature',       reward: 'Level 3' },
+      { xp: 450,  name: 'Sustain the glow',       desc: 'Your habits hold even on harder days',     reward: 'Level 4' },
+      { xp: 700,  name: 'Deepen your routine',    desc: 'Small actions compound into real change', reward: 'Level 5' },
+      { xp: 1000, name: 'Reach Radiance Rising',  desc: 'A genuinely strong, lasting routine',      reward: 'Level 6' },
+    ];
+
+    function totalMissionsCompleted(state) {
+      return Object.values(state.missionsByDate || {})
+        .reduce((sum, day) => sum + (day.completedIds ? day.completedIds.length : 0), 0);
+    }
+
+    function getUnlockedBadgeIds(state) {
+      return BADGES.filter(b => b.test(state)).map(b => b.id);
+    }
+
+    // Personalized tips, organized by trigger condition — picked by current state, not random.
+    const TIPS = {
+      noMissionsToday: "Your Glow-Up Score reacts to consistency, not perfection. Start with just one mission today.",
+      midProgress:     "You're partway through today's missions — finishing even one more bumps your streak and your score.",
+      allDoneToday:    "All missions complete for today. Come back tomorrow to keep your streak alive.",
+      streakAtRisk:    "Your streak is on the line — a single mission today keeps it going.",
+      longStreak:      "Your streak is one of your strongest habits right now. Most glow-up routines fall apart in the first week — yours hasn't.",
+      lowLevel:        "Early levels move fast on purpose, so the habit sticks before the rewards slow down.",
+      highLevel:       "At your level, the score moves less from any one mission and more from staying consistent week over week.",
+      waterMissing:    "Hydration missions tend to get skipped — pairing it with a meal makes it easier to remember.",
+      skincareMissing: "Try anchoring your skincare step to something you already do daily, like brushing your teeth.",
+      default:         "Small daily actions compound — your Glow-Up Score is built from habits, not one big change."
+    };
+
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function yesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    // Simple deterministic seeded shuffle so the same date always yields the same mission set.
+    function seededShuffle(arr, seed) {
+      const a = arr.slice();
+      let s = seed;
+      for (let i = a.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = Math.floor((s / 233280) * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function seedFromDate(dateStr) {
+      let h = 0;
+      for (let i = 0; i < dateStr.length; i++) h = (h * 31 + dateStr.charCodeAt(i)) >>> 0;
+      return h % 100000;
+    }
+
+    function defaultState() {
+      return {
+        xp: 0,
+        streak: 0,
+        lastCompletionDate: null, // date a mission was last completed
+        missionsByDate: {},       // { '2026-06-23': { completedIds: [...] } }
+        perfectDayCount: 0,       // number of days where ALL missions were completed
+        onboarded: false,         // whether onboarding has been shown/completed/skipped
+        profile: { name: '', goal: '', pace: '' }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(defaultState(), parsed);
+        merged.profile = Object.assign(defaultState().profile, parsed.profile || {});
+        return merged;
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { /* localStorage unavailable — state will reset on reload */ }
+    }
+
+    function getTodaysMissions() {
+      const seed = seedFromDate(todayKey());
+      return seededShuffle(MISSION_POOL, seed).slice(0, MISSIONS_PER_DAY);
+    }
+
+    function getLevelInfo(xp) {
+      let current = LEVELS[0];
+      let next = LEVELS[1] || null;
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (xp >= LEVELS[i].xp) { current = LEVELS[i]; next = LEVELS[i + 1] || null; }
+      }
+      return { current, next };
+    }
+
+    // Glow-Up Score blends level progress, streak strength, and today's mission completion into one 0-100 number.
+    function computeGlowScore(state) {
+      const { current, next } = getLevelInfo(state.xp);
+      let levelProgressPct = 1;
+      if (next) {
+        levelProgressPct = (state.xp - current.xp) / (next.xp - current.xp);
+      }
+      const levelComponent = Math.min(current.level / LEVELS[LEVELS.length - 1].level, 1) * 45
+                            + levelProgressPct * 10; // up to 55
+
+      const streakComponent = Math.min(state.streak / 14, 1) * 25; // 14-day streak maxes this out
+
+      const today = state.missionsByDate[todayKey()];
+      const doneToday = today ? today.completedIds.length : 0;
+      const missionComponent = (doneToday / MISSIONS_PER_DAY) * 20; // up to 20
+
+      const score = Math.round(levelComponent + streakComponent + missionComponent);
+      return Math.max(0, Math.min(100, score));
+    }
+
+    function pickTip(state, doneToday, totalToday, completedIdsToday) {
+      if (state.streak >= 7) return TIPS.longStreak;
+      if (doneToday === 0 && state.streak > 0) return TIPS.streakAtRisk;
+      if (doneToday === 0) return TIPS.noMissionsToday;
+      if (doneToday === totalToday) return TIPS.allDoneToday;
+      if (getLevelInfo(state.xp).current.level <= 2) return TIPS.lowLevel;
+      if (getLevelInfo(state.xp).current.level >= 7) return TIPS.highLevel;
+      if (!completedIdsToday.includes('water')) return TIPS.waterMissing;
+      if (!completedIdsToday.includes('skincare')) return TIPS.skincareMissing;
+      if (doneToday > 0 && doneToday < totalToday) return TIPS.midProgress;
+      return TIPS.default;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('studioToast');
+      const msgEl = document.getElementById('studioToastMsg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function render(state) {
+      const missions = getTodaysMissions();
+      const todayData = state.missionsByDate[todayKey()] || { completedIds: [] };
+      const completedIds = todayData.completedIds || [];
+      const doneToday = completedIds.length;
+
+      // Dashboard greeting
+      const nameEl = document.getElementById('dashGreetingName');
+      const subEl = document.getElementById('dashGreetingSub');
+      if (nameEl) {
+        const firstName = (state.profile && state.profile.name) ? state.profile.name : '';
+        nameEl.textContent = firstName ? `Welcome back, ${firstName}` : 'Welcome back';
+      }
+      if (subEl) {
+        subEl.textContent = state.streak > 0
+          ? `Day ${state.streak} of your streak — here's where things stand.`
+          : `Here's where your glow-up stands today.`;
+      }
+
+      // Score ring
+      const score = computeGlowScore(state);
+      const ringFill = document.getElementById('studioRingFill');
+      const circumference = 2 * Math.PI * 36; // r=36
+      const offset = circumference - (score / 100) * circumference;
+      if (ringFill) ringFill.style.strokeDashoffset = offset;
+      const scoreNum = document.getElementById('studioScoreNum');
+      if (scoreNum) scoreNum.textContent = score;
+
+      // KPI strip (Glow-Up Score / Level / Streak / XP)
+      const kpiScore = document.getElementById('kpiScore');
+      if (kpiScore) kpiScore.textContent = score;
+
+      // Level + XP
+      const { current, next } = getLevelInfo(state.xp);
+      document.getElementById('studioLevelNum').textContent = current.level;
+      document.getElementById('studioLevelTitle').textContent = current.title;
+      const xpIntoLevel = state.xp - current.xp;
+      const xpForLevel = next ? next.xp - current.xp : xpIntoLevel || 1;
+      const xpLabel = document.getElementById('studioXpLabel');
+      const xpFill = document.getElementById('studioXpFill');
+      if (next) {
+        xpLabel.textContent = `${xpIntoLevel} / ${xpForLevel} XP`;
+        xpFill.style.width = Math.min(100, (xpIntoLevel / xpForLevel) * 100) + '%';
+      } else {
+        xpLabel.textContent = `${state.xp} XP — Max level`;
+        xpFill.style.width = '100%';
+      }
+      const kpiLevel = document.getElementById('kpiLevel');
+      if (kpiLevel) kpiLevel.textContent = current.level;
+      const kpiLevelTitle = document.getElementById('kpiLevelTitle');
+      if (kpiLevelTitle) kpiLevelTitle.textContent = current.title;
+      const kpiXp = document.getElementById('kpiXp');
+      if (kpiXp) kpiXp.textContent = state.xp.toLocaleString();
+
+      // Streak
+      document.getElementById('studioStreakNum').textContent = state.streak;
+      const streakSub = document.getElementById('studioStreakSub');
+      if (state.streak === 0) {
+        streakSub.textContent = 'Complete a mission today to start your streak.';
+      } else if (doneToday > 0) {
+        streakSub.textContent = `Streak secured for today. Come back tomorrow.`;
+      } else {
+        streakSub.textContent = `Complete a mission today to keep your streak going.`;
+      }
+      const kpiStreak = document.getElementById('kpiStreak');
+      if (kpiStreak) kpiStreak.textContent = state.streak;
+      const kpiStreakFoot = document.getElementById('kpiStreakFoot');
+      if (kpiStreakFoot) {
+        kpiStreakFoot.textContent = state.streak === 0
+          ? 'Start today'
+          : (doneToday > 0 ? 'Secured today' : 'At risk today');
+      }
+
+      // Tip
+      document.getElementById('studioTipText').innerHTML =
+        '<strong>Tip:</strong> ' + pickTip(state, doneToday, missions.length, completedIds);
+
+      // Premium badges
+      const unlockedBadgeIds = getUnlockedBadgeIds(state);
+      const badgeGrid = document.getElementById('badgeGrid');
+      if (badgeGrid) {
+        badgeGrid.innerHTML = '';
+        BADGES.forEach(b => {
+          const isUnlocked = unlockedBadgeIds.includes(b.id);
+          const medal = document.createElement('div');
+          medal.className = 'badge-medal ' + (isUnlocked ? 'unlocked' : 'locked');
+          medal.title = isUnlocked ? `${b.name} — unlocked` : `${b.name} — locked`;
+          medal.innerHTML = `
+            <div class="badge-medal-circle">${b.icon}</div>
+            <div class="badge-medal-name">${b.name}</div>
+          `;
+          badgeGrid.appendChild(medal);
+        });
+        document.getElementById('badgesUnlockedCount').textContent = unlockedBadgeIds.length;
+        document.getElementById('badgesTotalCount').textContent = BADGES.length;
+        const kpiBadgesFoot = document.getElementById('kpiBadgesFoot');
+        if (kpiBadgesFoot) kpiBadgesFoot.textContent = `${unlockedBadgeIds.length} badge${unlockedBadgeIds.length === 1 ? '' : 's'} earned`;
+      }
+
+      // Progress milestones
+      const milestoneList = document.getElementById('milestoneList');
+      if (milestoneList) {
+        milestoneList.innerHTML = '';
+        let currentAssigned = false;
+        MILESTONES.forEach((m, i) => {
+          const isComplete = state.xp >= m.xp;
+          const row = document.createElement('div');
+          let rowClass = 'milestone-row';
+          let progressHtml = '';
+          if (isComplete) {
+            rowClass += ' complete';
+          } else if (!currentAssigned) {
+            rowClass += ' current';
+            currentAssigned = true;
+            const prevXp = i > 0 ? MILESTONES[i - 1].xp : 0;
+            const span = m.xp - prevXp;
+            const pct = Math.max(0, Math.min(100, ((state.xp - prevXp) / span) * 100));
+            progressHtml = `
+              <div class="milestone-progress-mini">
+                <div class="milestone-progress-track"><div class="milestone-progress-fill" style="width:${pct}%"></div></div>
+                <div class="milestone-progress-label">${state.xp} / ${m.xp} XP</div>
+              </div>`;
+          }
+          row.className = rowClass;
+          row.innerHTML = `
+            <div class="milestone-dot">${isComplete ? '✓' : ''}</div>
+            <div class="milestone-body">
+              <div class="milestone-name">${m.name}</div>
+              <div class="milestone-desc">${m.desc}</div>
+              ${progressHtml}
+            </div>
+            <div class="milestone-reward">${m.reward}</div>
+          `;
+          milestoneList.appendChild(row);
+        });
+      }
+
+      // Missions list
+      const list = document.getElementById('studioMissionList');
+      list.innerHTML = '';
+      missions.forEach(m => {
+        const isDone = completedIds.includes(m.id);
+        const row = document.createElement('div');
+        row.className = 'studio-mission' + (isDone ? ' done' : '');
+        row.setAttribute('role', 'checkbox');
+        row.setAttribute('aria-checked', String(isDone));
+        row.setAttribute('tabindex', '0');
+        row.innerHTML = `
+          <div class="studio-mission-check">${isDone ? '✓' : ''}</div>
+          <div class="studio-mission-body">
+            <div class="studio-mission-name">${m.name}</div>
+            <div class="studio-mission-desc">${m.desc}</div>
+          </div>
+          <div class="studio-mission-xp">+${m.xp} XP</div>
+        `;
+        const toggle = () => handleToggleMission(m, missions);
+        row.addEventListener('click', toggle);
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+        list.appendChild(row);
+      });
+
+      document.getElementById('studioMissionsDone').textContent = doneToday;
+      document.getElementById('studioMissionsTotal').textContent = missions.length;
+    }
+
+    function handleToggleMission(mission, missionsToday) {
+      const state = loadState();
+      const key = todayKey();
+      if (!state.missionsByDate[key]) state.missionsByDate[key] = { completedIds: [], perfectCounted: false };
+      const entry = state.missionsByDate[key];
+      const idx = entry.completedIds.indexOf(mission.id);
+      const wasFirstCompletionToday = entry.completedIds.length === 0;
+      const badgesBefore = getUnlockedBadgeIds(state);
+
+      if (idx === -1) {
+        // Completing it
+        entry.completedIds.push(mission.id);
+        state.xp += mission.xp;
+
+        // Streak logic: only advance once per day, on first completion of that day.
+        if (wasFirstCompletionToday) {
+          if (state.lastCompletionDate === yesterdayKey()) {
+            state.streak += 1;
+          } else if (state.lastCompletionDate !== key) {
+            state.streak = 1;
+          }
+          state.lastCompletionDate = key;
+        }
+
+        // Perfect-day tracking: count once per day when all of today's missions are done.
+        if (entry.completedIds.length === missionsToday.length && !entry.perfectCounted) {
+          entry.perfectCounted = true;
+          state.perfectDayCount = (state.perfectDayCount || 0) + 1;
+        }
+
+        const badgesAfter = getUnlockedBadgeIds(state);
+        const newlyUnlocked = badgesAfter.filter(id => !badgesBefore.includes(id));
+        if (newlyUnlocked.length > 0) {
+          const badge = BADGES.find(b => b.id === newlyUnlocked[0]);
+          showToast(`Badge unlocked — ${badge.name}`);
+        } else {
+          showToast(`+${mission.xp} XP — ${mission.name}`);
+        }
+      } else {
+        // Un-completing it (allow correction)
+        entry.completedIds.splice(idx, 1);
+        state.xp = Math.max(0, state.xp - mission.xp);
+        if (entry.completedIds.length < missionsToday.length) {
+          entry.perfectCounted = false;
+        }
+        // If that was the last completed mission today, roll back today's streak credit.
+        if (entry.completedIds.length === 0 && state.lastCompletionDate === key) {
+          state.streak = Math.max(0, state.streak - 1);
+          state.lastCompletionDate = null;
+        }
+      }
+
+      saveState(state);
+      render(state);
+    }
+
+    function handleReset() {
+      if (!confirm('Reset all Glow-Up Studio progress on this device? This cannot be undone.')) return;
+      saveState(defaultState());
+      render(loadState());
+      showToast('Progress reset');
+      openOnboarding();
+    }
+
+    /* ── Onboarding flow ─────────────────────────── */
+    let onboardStepIndex = 1;
+    const onboardTotalSteps = 3;
+    let onboardSelectedGoal = '';
+    let onboardSelectedPace = '';
+
+    function openOnboarding() {
+      const overlay = document.getElementById('onboardOverlay');
+      if (!overlay) return;
+      onboardStepIndex = 1;
+      onboardSelectedGoal = '';
+      onboardSelectedPace = '';
+      document.querySelectorAll('.onboard-option').forEach(o => o.classList.remove('selected'));
+      const nameInput = document.getElementById('onboardNameInput');
+      if (nameInput) nameInput.value = '';
+      showOnboardStep(1);
+      overlay.classList.add('show');
+    }
+
+    function closeOnboarding() {
+      const overlay = document.getElementById('onboardOverlay');
+      if (overlay) overlay.classList.remove('show');
+    }
+
+    function showOnboardStep(n) {
+      onboardStepIndex = n;
+      document.querySelectorAll('.onboard-step').forEach(el => {
+        el.style.display = (parseInt(el.dataset.step, 10) === n) ? 'block' : 'none';
+      });
+      document.querySelectorAll('.onboard-dot').forEach(el => {
+        el.classList.toggle('active', parseInt(el.dataset.dot, 10) <= n);
+      });
+      const nextBtn = document.getElementById('onboardNextBtn');
+      nextBtn.textContent = n === onboardTotalSteps ? 'Finish' : 'Continue';
+    }
+
+    function completeOnboarding() {
+      const state = loadState();
+      const nameInput = document.getElementById('onboardNameInput');
+      state.profile.name = nameInput ? nameInput.value.trim().slice(0, 24) : '';
+      state.profile.goal = onboardSelectedGoal;
+      state.profile.pace = onboardSelectedPace;
+      state.onboarded = true;
+      saveState(state);
+      closeOnboarding();
+      render(loadState());
+      showToast(state.profile.name ? `Welcome, ${state.profile.name}` : 'Welcome to AAYNEX Premium');
+    }
+
+    function skipOnboarding() {
+      const state = loadState();
+      state.onboarded = true;
+      saveState(state);
+      closeOnboarding();
+    }
+
+    function initOnboarding() {
+      const overlay = document.getElementById('onboardOverlay');
+      if (!overlay) return;
+
+      document.getElementById('onboardSkipBtn').addEventListener('click', skipOnboarding);
+
+      document.getElementById('onboardNextBtn').addEventListener('click', () => {
+        if (onboardStepIndex < onboardTotalSteps) {
+          showOnboardStep(onboardStepIndex + 1);
+        } else {
+          completeOnboarding();
+        }
+      });
+
+      document.querySelectorAll('#onboardGoalOptions .onboard-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#onboardGoalOptions .onboard-option').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          onboardSelectedGoal = btn.dataset.goal;
+        });
+      });
+
+      document.querySelectorAll('#onboardLevelOptions .onboard-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#onboardLevelOptions .onboard-option').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          onboardSelectedPace = btn.dataset.pace;
+        });
+      });
+
+      // Show onboarding automatically on first-ever visit.
+      const state = loadState();
+      if (!state.onboarded) {
+        openOnboarding();
+      }
+    }
+
+    function init() {
+      if (!document.getElementById('studioMissionList')) return; // section not present
+      const state = loadState();
+      render(state);
+      const resetBtn = document.getElementById('studioResetBtn');
+      if (resetBtn) resetBtn.addEventListener('click', handleReset);
+      initOnboarding();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</body>
+</html>
